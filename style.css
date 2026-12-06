@@ -70,12 +70,7 @@ body {
     --angulo: 360deg;
   }
 }
-audio {
-  width: 300px;
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-}
+
 .bebe-rindo {
   position: absolute;
   top: 80%;
