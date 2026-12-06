@@ -1,0 +1,87 @@
+body {
+    background-image:
+        url("assets/Seja\ Bem-Vindo\ à\ Cidade\ Neon.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+/* Define uma variável animável para o ângulo do gradiente */
+@property --angulo {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.botao-neon {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 35px 120px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #111111;
+  border: none;
+  border-radius: 50px; /* Deixa o botão arredondado (pílula) */
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Cria a borda animada atrás do botão */
+.botao-neon::before,
+.botao-neon::after {
+  content: '';
+  position: absolute;
+  inset: -3px; /* Espessura da borda */
+  z-index: -1;
+  border-radius: 50px; /* Mesmo arredondamento do botão */
+  background: conic-gradient(
+    from var(--angulo),
+    transparent 70%,
+    #00f2fe,
+    #4facfe
+  );
+  animation: girar-borda 2.5s linear infinite;
+}
+
+/* Adiciona um efeito de brilho (glow) opcional */
+.botao-neon::after {
+  filter: blur(10px);
+  opacity: 0.7;
+}
+
+/* Cria o fundo interno para esconder o meio do gradiente */
+.botao-neon::before {
+  background-clip: border-box;
+}
+
+/* Camada interna que mantém a cor sólida do botão */
+.botao-neon {
+  background: linear-gradient(#111111, #111111) padding-box,
+              conic-gradient(from var(--angulo), transparent 70%, #00f2fe, #4facfe) border-box;
+  border: 3px solid transparent;
+}
+
+@keyframes girar-borda {
+  to {
+    --angulo: 360deg;
+  }
+}
+audio {
+  width: 300px;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+.bebe-rindo {
+  position: absolute;
+  top: 80%;
+  left: 20%;
+  transform: translate(-50%, -50%);
+  width: 300px; /* Ajuste o tamanho conforme necessário */
+  height: auto;
+}
+
