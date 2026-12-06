@@ -1,4 +1,4 @@
-let bebeRindo = "./assets/bebe-rindo.png";
+const bebeRindo = "./assets/bebe-rindo.png";
 
 const botao =
     document.querySelector(".botao-neon");
